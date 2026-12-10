@@ -1,35 +1,35 @@
 class AgentBus < Formula
   desc "Claude Code leads, Codex CLI workers write the code: a tmux + git worktree coding team over MCP"
   homepage "https://github.com/dangtienhung/agent-bus"
-  version "0.1.0"
+  version "0.3.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/dangtienhung/agent-bus/releases/download/v0.1.0/agent-bus-aarch64-apple-darwin.tar.xz"
-      sha256 "5a96a8203f024757238d5427f163a17d63352e0c81dec577d14177063df6412d"
+      url "https://github.com/dangtienhung/agent-bus/releases/download/v0.3.0/agent-bus-aarch64-apple-darwin.tar.xz"
+      sha256 "da4455773e871e6ad83b7dadacd1ea729a38f144d86a5b9c232e7e6f6b8f6444"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/dangtienhung/agent-bus/releases/download/v0.1.0/agent-bus-x86_64-apple-darwin.tar.xz"
-      sha256 "d515f782ebca8fc5e0c9c4d3ad6fac4d3a7fde0588317cfa2b64378ac1a28278"
+      url "https://github.com/dangtienhung/agent-bus/releases/download/v0.3.0/agent-bus-x86_64-apple-darwin.tar.xz"
+      sha256 "6c41f5e4e5ffce56eeb3e893acb31635f1140e0c178efcb27f9f6a4eb1252adb"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/dangtienhung/agent-bus/releases/download/v0.1.0/agent-bus-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "744589fee7ff7881a5b2e5d04c55143e91d1a331041f7fe99aab8536dd76a617"
+      url "https://github.com/dangtienhung/agent-bus/releases/download/v0.3.0/agent-bus-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "7580c2a42facf641c4d94be20ae8c88f88e10fa22e0371fbe018c87d817d1d11"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/dangtienhung/agent-bus/releases/download/v0.1.0/agent-bus-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "41841647b89f318b20a4add8393cc50b432e1b690772f3dbc6fea29c99675f58"
+      url "https://github.com/dangtienhung/agent-bus/releases/download/v0.3.0/agent-bus-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "0fc6452a7cbef4b20636b6ccaae72bfae8b875aacf07db43191dfd9327ca7317"
     end
   end
   license "MIT"
 
   BINARY_ALIASES = {
-    "aarch64-apple-darwin": {},
+    "aarch64-apple-darwin":      {},
     "aarch64-unknown-linux-gnu": {},
-    "x86_64-apple-darwin": {},
-    "x86_64-unknown-linux-gnu": {}
-  }
+    "x86_64-apple-darwin":       {},
+    "x86_64-unknown-linux-gnu":  {},
+  }.freeze
 
   def target_triple
     cpu = Hardware::CPU.arm? ? "aarch64" : "x86_64"
